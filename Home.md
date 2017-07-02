@@ -15,3 +15,4 @@ WS2012R2+AD+MSSQL2012R2SP2+SP2013SP1<br/>
 ##################################################<br/>
 <h1>①WSUS4.0<h1/><br/>
 WS2012R2+AD+MSSQL2012R2SP2+WSUS4.0<br/>
+https://technet.microsoft.com/zh-cn/library/hh852344.aspx<br/>
