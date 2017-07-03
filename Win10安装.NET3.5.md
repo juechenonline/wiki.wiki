@@ -12,3 +12,10 @@ dism /online /enable-feature /featurename:netfx3 /All /LimitAccess /Source:D:\so
 [卸载onedrive]
 
 http://www.downza.cn/edu/34983.html
+
+
+2、完全清理app
+
+Get-AppxPackage -AllUsers | ? {$_.InstallLocation -like "*WindowsApps*"} | ft PackageFullName
+
+Get-AppxPackage -AllUsers | ? {$_.InstallLocation -like "*WindowsApps*"} | Remove-AppxPackage
