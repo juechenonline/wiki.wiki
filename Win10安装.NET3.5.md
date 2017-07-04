@@ -19,3 +19,9 @@ http://www.downza.cn/edu/34983.html
 Get-AppxPackage -AllUsers | ? {$_.InstallLocation -like "*WindowsApps*"} | ft PackageFullName
 
 Get-AppxPackage -AllUsers | ? {$_.InstallLocation -like "*WindowsApps*"} | Remove-AppxPackage
+
+或
+
+Get-AppxPackage -AllUsers | Remove-AppxPackage
+
+Get-AppXProvisionedPackage -online | Remove-AppxProvisionedPackage–online
