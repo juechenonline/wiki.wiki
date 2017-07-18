@@ -31,3 +31,7 @@ admin cmd —— gpedit.msc —— 计算机配置 —— 管理模板系统 —
 类似上面操作，看需求。
 
 在客户端快速应用GPO，请在admin/cmd 中运行gpupdate /force。
+
+【开通远程桌面服务】
+
+Remote Desktop Users组，用户要登录终端服务器，都得加入到这样的一个组当中来，如果WS2008R2域控与终端服务器是同一台机器，还是登不上，只需要修改默认域控策略，或是新建一个域控策略，添加Remote Desktop Users组才行了。当然，有一个例外，那就是administrators组的成员了。
