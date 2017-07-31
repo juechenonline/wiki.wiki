@@ -12,7 +12,7 @@
 
          MSSQL2014
 
-         SharePoint2013非試用版
+         SharePoint2013 SP1 非試用版
 
 
 • 服務器加域
@@ -67,6 +67,8 @@
 • PS > Add-PSSnapin microsoft.sharepoint.powershell        #添加SP模塊#
 
 • PS > New-SPSite http://www.helloworld:45678  -OwnerAlias "域名\创建者账号" -HostHeaderWebApplication http://192.168.1.2:45678 -Name “namemean” -Template “STS#0” -ContentDatabase WSS_Content_888        #非默認80端口，需要指明；且需提前建好數據庫#
+
+• 创建数据库：打开SP管理中心 - 应用程序管理 - 管理内容资料库 - 新增内容资料库 - 修改资料库名称：WSS_Content_9527 - 其他默认 - 确认。
 
 • DNS或hosts文件中需要配置A記錄，以告知域名與IP之間的對應關係
 
