@@ -19,7 +19,7 @@
 
 • 打補丁（把高於.NET4.5的補丁先去掉，否則安裝SP無法識別）
 
-• 使用administrators群組成員安裝所有服務，且密码最好不要更改，否则有些操作会报错，如打开SP管理中心时报HTTP 503错误或者用PS命令创建站点时，报XXX\securitytoken.SVC...:解决方法：打开IIS - 应用程序池 - 选择某个 - 高级选项 - 修改下对应的账户密码 - 重启服务。
+• 使用administrators群組成員安裝所有服務，且密码最好不要更改，否则有些操作会报错，如打开SP管理中心时报HTTP 503错误或者用PS命令创建站点时，报XXX\securitytoken.SVC...:解决方法（有遗漏，往下看新解法）：打开IIS - 应用程序池 - 选择某个 - 高级选项 - 修改下对应的账户密码 - 重启服务。
 
 • 在新增角色處安裝.NET 3.5（安裝源為系統鏡像）
 
@@ -79,4 +79,17 @@
 
 详见手机20170710 12:00图片
 
+【修改密码导致不同步异常处理】
+
+HTTP503错误 或 PS命令行创建网站报错 或 图形界面创建网站报错等。
+
+解决方法一：<br />
+PS> Set-SPManagedAccount -UseExistingPassword  -Identity 域名\工号<br />
+
+接着，重启IIS。<br />
+
+解决方法二，官方的配置自动更改密码设置：<br />
+【参考资料】<br />
+https://technet.microsoft.com/zh-cn/library/cc262502.aspx<br />
+https://technet.microsoft.com/zh-cn/library/ff724280.aspx<br />
 
