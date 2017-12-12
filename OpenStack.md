@@ -14,7 +14,7 @@ http://blog.51cto.com/koumm/1937435
 
 https://www.cnblogs.com/dongdongwq/p/5627532.html
 
-
+http://tarballs.openstack.org/python-openstackclient/
 
 
 
