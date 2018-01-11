@@ -32,7 +32,7 @@ yum update -y
 
 ## ifconfig不可用 ##
 
-1）下载安装
+**1）下载安装**   
 
 rpm -ivh net-tools-2.0-0.17.20131004git.el7.x86_64.rpm
 
