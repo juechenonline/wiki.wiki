@@ -53,8 +53,6 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
    24  cat /etc/fstab
 
-
-
    55  cd /etc/yum.repos.d
 
    58  mv CentOS-Base.repo CentOS-Base.repo.bak
@@ -63,7 +61,7 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
 [root@ocsng-server yum.repos.d]# cat CentOS-Media.repo 
 
-#  yum --disablerepo=\* --enablerepo=c7-media [command]
+#yum --disablerepo=\* --enablerepo=c7-media [command]
 
 [c7-media]
 
@@ -71,9 +69,9 @@ name=CentOS-$releasever - Media
 
 baseurl=file:///media/cdrom/
 
-#       file:///media/cdrom/
+       #file:///media/cdrom/
 
-#       file:///media/cdrecorder/
+       #file:///media/cdrecorder/
 
 gpgcheck=1
 
@@ -88,28 +86,21 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
    70  yum makecache  
  
 ## 配置本地YUM源-方法2 ##
-
-
-
-###1. 加载 CentOS的ISO镜像并挂载：
+### 1. 加载 CentOS的ISO镜像并挂载：
 
 mount /media/files/CentOS-7-x86_64-DVD-1611.iso /mnt/cdrom/
 
-
-
-###2. 新建CentOS目录并把光盘上的文件复制到该目录下：
+### 2. 新建CentOS目录并把光盘上的文件复制到该目录下：
 
 [root@localhost files]# mkdir /media/CentOS/
 
 [root@localhost files]# cp -fr /mnt/cdrom/*  /media/CentOS/
 
-
-
-###3. 修改yum配置文件：
+### 3. 修改yum配置文件：
 
 [root@localhost /]# vi /etc/yum.repos.d/CentOS-Media.repo
 
-#  yum --disablerepo=\* --enablerepo=c7-media [command]
+#yum --disablerepo=\* --enablerepo=c7-media [command]
 
 [c7-media]
 
@@ -117,9 +108,9 @@ name=CentOS-$releasever - Media
 
 baseurl=file:///media/CentOS/      -->这一行改成前边我们新建的CentOS目录
 
-#        file:///media/cdrom/            -->这一行加#号注释掉
+        #file:///media/cdrom/            -->这一行加#号注释掉
 
-#        file:///media/cdrecorder/    -->这一行加#号注释掉
+        #file:///media/cdrecorder/    -->这一行加#号注释掉
 
 gpgcheck=1
 
@@ -127,9 +118,7 @@ enabled=1                                  -->这一行把0改成1来启用源
 
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 
-
-
-###4. 卸载镜像：
+### 4. 卸载镜像：
 
 [root@localhost /]# umount /mnt/cdrom/
 
