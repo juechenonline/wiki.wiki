@@ -24,4 +24,8 @@ yum makecache
 
 yum update -y
 
+4）注意事项
+
+有时镜像路径不存在，需要适当修改。
+
 ------
