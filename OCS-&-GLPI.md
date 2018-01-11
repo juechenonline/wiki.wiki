@@ -13,7 +13,7 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
 ------
 
-## 配置网络IP ##
+## 删除多余的账户ocs ##
 
 [root@ocsng-server ~]# history
 
@@ -29,6 +29,10 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
     6  cname
 
+------
+
+## 关闭防火墙 ##
+
     7  vi /etc/selinux/config 
 
     8  cat  /etc/selinux/config 
@@ -36,6 +40,14 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
     9  setenforce 0
 
    15  systemctl status iptables.service
+
+------
+
+## 配置网络IP ##
+
+### 安装ifconfig命令 ###
+
+rpm -ivh /home/net-tools-2.0-0.17.20131004git.el7.x86_64.rpm
 
 ------
 
