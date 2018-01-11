@@ -178,27 +178,19 @@ mount /media/files/CentOS-7-x86_64-DVD-1611.iso /mnt/cdrom/
 
 [root@localhost /]# umount /mnt/cdrom/
 
-
-
-Tips:
-
-
+### 5. Tips:
 
 ###如果要想单独只使用这个本地源就需要打这个命令了：
 
 yum --disablerepo="*" --enablerepo=c7-media
 
-
-
 ###例如用这个本地源随便安装一个软件 “zsh.x86_64”
 
 [root@localhost ~]# yum --disablerepo="*" --enablerepo=c7-media install zsh   -->这段 --disablerepo="*"  也可以不用输
 
+------
 
-
-##################################################################################
-
-#安装OCSInventory#
+## 安装OCSInventory ##
 
    78  hostnamectl set-hostname ocsng-server --static
 
@@ -220,8 +212,6 @@ yum --disablerepo="*" --enablerepo=c7-media
 
    87  reboot
 
-
-
    90  yum install -y --disablerepo=\* --enablerepo=c7-media net-tools nfs-utils wget mariadb mariadb-server httpd php lrzsz
 
    91  systemctl start mariadb.service
@@ -233,8 +223,6 @@ yum --disablerepo="*" --enablerepo=c7-media
    94  systemctl enable httpd.service
 
    95  reboot
-
-
 
    96  mysql_secure_installation
 
@@ -253,8 +241,6 @@ yum --disablerepo="*" --enablerepo=c7-media
   Remove test database and access to it? [Y/n] Y
 
   Reload privilege tables now? [Y/n] Y
-
-
 
    97  cat << eof > /tmp/createocsdb.sql
 
@@ -275,8 +261,6 @@ yum --disablerepo="*" --enablerepo=c7-media
   105  mysql -u root -p < /tmp/createocsdb.sql
 
   Enter password: dpbg123.
-
-
 
   106  yum install -y --disablerepo=\* --enablerepo=c7-media mod_perl perl-XML-Simple perl-Compress-Zlib perl-DBI perl-DBD-MySQL perl-Apache-DBI perl-Net-IP perl-SOAP-Lite php-pecl-zip php-mysql php-devel zlib-devel php-pear php-gd gcc php-mbstring
 
@@ -303,8 +287,6 @@ yum --disablerepo="*" --enablerepo=c7-media
   163  reboot
 
   164  history
-
-
 
   168  tar -zxvf  /home/server/OCSNG_UNIX_SERVER-2.3.1.tar.gz 
 
@@ -354,10 +336,6 @@ yum --disablerepo="*" --enablerepo=c7-media
 
     Where to create writable/cache directories for deployment packages,administration console logs, IPDiscover and SNMP [/var/lib/ocsinventory-reports] ?
 
-
-
-
-
   172  cat -n /etc/httpd/conf.d/z-ocsinventory-server.conf 
 
        PerlSetEnv OCS_DB_NAME ocsweb
@@ -384,7 +362,7 @@ yum --disablerepo="*" --enablerepo=c7-media
 
 
 
-###浏览器访问###
+### 浏览器访问 ###
 
 http://10.76.122.87/ocsreports
 
@@ -396,17 +374,13 @@ ocsweb
 
 ocsweb
 
-
-
 admin
 
 admin
 
+------
 
-
-##################################################################################
-
-###OCS繁体汉化：把tchinese文件夹整个拷贝不去###
+## OCS繁体汉化：把tchinese文件夹整个拷贝不去 ##
 
 [root@ocsng-server server]#  mv lang_config.txt tchinese /usr/share/ocsinventory-reports/ocsreports/plugins/language/
 
@@ -426,8 +400,6 @@ tchinese
 
 </ORDER>
 
-
-
 <LBL>
 
 ......
@@ -440,11 +412,9 @@ tchinese:tchinese
 
 [root@ocsng-server server]# systemctl restart httpd.service
 
+------
 
-
-##################################################################################
-
-#安装GLPI#
+## 安装GLPI ##
 
   209  tar -zxvf glpi-9.1.6.tgz 
 
@@ -452,15 +422,11 @@ tchinese:tchinese
 
   213  chown -R apache:apache /var/www/html/glpi/
 
-  
-
   223  tar -zxvf glpi-ocsinventoryng-1.3.3.tar.gz 
 
   224  mv ocsinventoryng /var/www/html/glpi/plugins/
 
   228  chown -R apache:apache  /var/www/html/glpi/plugins/ocsinventoryng/
-
-
 
   229  cat <<EOF> /etc/httpd/conf.d/glpi.conf
 
@@ -474,21 +440,15 @@ EOF
 
   231  systemctl restart httpd.service
 
-
-
   232  yum list installed | grep ldap*
 
   236  yum list  | grep imap*
-
-
 
   243  rpm -ivh libc-client-2007f-16.el7.x86_64.rpm
 
   244  rpm -ivh php-xml-5.4.16-42.el7.x86_64.rpm php-xmlrpc-5.4.16-42.el7.x86_64.rpm 
 
   245  rpm -ivh php-imap-5.4.16-7.el7.x86_64.rpm php-ldap-5.4.16-42.el7.x86_64.rpm  
-
-  
 
   260  tar -zxvf zendopcache-7.0.5.tgz 
 
