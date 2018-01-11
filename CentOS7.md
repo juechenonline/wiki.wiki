@@ -2,7 +2,7 @@
 
 ## 配置163的镜像源 ##
 
-**1）下载repo文件 **
+** 1）下载repo文件 **
 
 wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
  
