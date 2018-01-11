@@ -49,7 +49,7 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
    23  vi /etc/fstab
 
-   /home/CentOS-7-x86_64-DVD-1611.iso  /media/cdrom   iso9660    defaults,ro,loop  0 0
+    /home/CentOS-7-x86_64-DVD-1611.iso  /media/cdrom   iso9660    defaults,ro,loop  0 0
 
    24  cat /etc/fstab
 
@@ -61,23 +61,23 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
 [root@ocsng-server yum.repos.d]# cat CentOS-Media.repo 
 
-#yum --disablerepo=\* --enablerepo=c7-media [command]
+    #yum --disablerepo=\* --enablerepo=c7-media [command]
 
-[c7-media]
+    [c7-media]
 
-name=CentOS-$releasever - Media
+    name=CentOS-$releasever - Media
 
-baseurl=file:///media/cdrom/
+    baseurl=file:///media/cdrom/
 
-       #file:///media/cdrom/
+           #file:///media/cdrom/
 
-       #file:///media/cdrecorder/
+           #file:///media/cdrecorder/
 
-gpgcheck=1
+    gpgcheck=1
 
-enabled=1
+    enabled=1
 
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 
 [root@ocsng-server yum.repos.d]# cat CentOS-Media.repo 
 
@@ -100,23 +100,23 @@ mount /media/files/CentOS-7-x86_64-DVD-1611.iso /mnt/cdrom/
 
 [root@localhost /]# vi /etc/yum.repos.d/CentOS-Media.repo
 
-#yum --disablerepo=\* --enablerepo=c7-media [command]
+    #yum --disablerepo=\* --enablerepo=c7-media [command]
 
-[c7-media]
+    [c7-media]
 
-name=CentOS-$releasever - Media
+    name=CentOS-$releasever - Media
 
-baseurl=file:///media/CentOS/      -->这一行改成前边我们新建的CentOS目录
+    baseurl=file:///media/CentOS/      -->这一行改成前边我们新建的CentOS目录
 
-        #file:///media/cdrom/            -->这一行加#号注释掉
+            #file:///media/cdrom/            -->这一行加#号注释掉
 
-        #file:///media/cdrecorder/    -->这一行加#号注释掉
+            #file:///media/cdrecorder/    -->这一行加#号注释掉
 
-gpgcheck=1
+     gpgcheck=1
 
-enabled=1                                  -->这一行把0改成1来启用源
+    enabled=1                                  -->这一行把0改成1来启用源
 
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
+    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
 
 ### 4. 卸载镜像：
 
