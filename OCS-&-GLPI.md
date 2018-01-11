@@ -52,44 +52,44 @@ rpm -ivh /home/net-tools-2.0-0.17.20131004git.el7.x86_64.rpm
 ### 2)配置IP地址 ###
 
 [root@Ansible168 ~]# cat /etc/sysconfig/network-scripts/ifcfg-eth0 
-
-   TYPE=Ethernet
-
-   BOOTPROTO=none
-
-   DEFROUTE=yes
-
-   IPV4_FAILURE_FATAL=no
-
-   IPV6INIT=yes
-
-   IPV6_AUTOCONF=yes
-
-   IPV6_DEFROUTE=yes
-
-   IPV6_FAILURE_FATAL=no
-
-   NAME=eth0
-
-   UUID=0abd378f-c76d-4988-ac9f-a2cd3773a64a
-
-   DEVICE=eth0
-
-   ONBOOT=yes
-
-   IPADDR=172.25.25.168
-
-   PREFIX=24
-
-   GATEWAY=172.25.25.254
-
-   DNS1=172.25.25.200
-
-   IPV6_PEERDNS=yes
-
-   IPV6_PEERROUTES=yes
-
-   IPV6_PRIVACY=no
+    
+    TYPE=Ethernet
+    
+    BOOTPROTO=none
+    
+    DEFROUTE=yes
+    
+    IPV4_FAILURE_FATAL=no
+    
+    IPV6INIT=yes
+    
+    IPV6_AUTOCONF=yes
+    
+    IPV6_DEFROUTE=yes
+    
+    IPV6_FAILURE_FATAL=no
+    
+    NAME=eth0
+    
+    UUID=0abd378f-c76d-4988-ac9f-a2cd3773a64a
+    
+    DEVICE=eth0
+    
+    ONBOOT=yes
+    
+    IPADDR=172.25.25.168
+    
+    PREFIX=24
+    
+    GATEWAY=172.25.25.254
+    
+    DNS1=172.25.25.200
+    
+    IPV6_PEERDNS=yes
+    
+    IPV6_PEERROUTES=yes
+    
+    IPV6_PRIVACY=no
 
 ------
 
@@ -138,7 +138,9 @@ rpm -ivh /home/net-tools-2.0-0.17.20131004git.el7.x86_64.rpm
    69  yum clean all
 
    70  yum makecache  
- 
+
+------ 
+
 ## 配置本地YUM源-方法2 ##
 ### 1. 加载 CentOS的ISO镜像并挂载：
 
