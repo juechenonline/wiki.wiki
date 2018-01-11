@@ -1,4 +1,5 @@
-##################################################################################
+------
+## 参考资料 ##
 
 http://rpms.famillecollet.com/enterprise/7/remi/x86_64/
 
@@ -10,9 +11,9 @@ http://search.cpan.org/~akreal/Proc-Daemon-0.22/
 
 http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
-######################################################################################
+------
 
-###配置网络IP###
+## 配置网络IP ##
 
 [root@ocsng-server ~]# history
 
@@ -36,11 +37,9 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
    15  systemctl status iptables.service
 
+------
 
-
-######################################################################################
-
-###配置本地YUM源 -方法1###
+## 配置本地YUM源-方法1 ##
 
    18  mkdir /media/cdrom
 
@@ -87,12 +86,8 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7
    69  yum clean all
 
    70  yum makecache  
-
-
-
-
-
-###配置本地YUM源 -方法2###
+ 
+## 配置本地YUM源-方法2 ##
 
 
 
