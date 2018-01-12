@@ -640,11 +640,25 @@ glpi
 
 ------
 
-## AD域策略批量部署OCS Agend客户端 ##
+## AD域策略批量部署OCS Agend 2.客户端 ##
 
+1) 在AD中创建TestOU
 
+2） 在AD Server上的群组原则策略，右键新增TY-OCS-TEST119策略
 
+3） 在该页面找到AD中创建的TestOU群组，右键连接到现有GPO，选择TY-OCS-TEST119
 
+4） 右键TestOU下的TY-OCS-TEST119，编辑
+
+5） 选择“详细信息”，看唯一识别码，接着找到：C:\Windows\SYSVOL\sysvol\域名\Policies\唯一识别码\Machine\scripts\Startup,把该策略所需的软件或脚本拷贝到此处(OcsLogon.exe和OcsPackage.exe)
+
+6） 接第4步，依次点开：电脑设定 -- Windows设定 -- 指令码 -- 启动，在指令码选项卡 -- 新增 -- 指令码名称：OcsLogon.exe --指令码参数：/PACKAGER  /GPO  /DEPOLY=2.1.1.1 /SERVER=http://10.76.122.87/ocsinventory
+
+7） 确定后，稍等片刻，刷新。
+
+8） 在AD中把
+
+-------
 
 
 
