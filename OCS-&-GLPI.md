@@ -11,7 +11,7 @@ http://search.cpan.org/~akreal/Proc-Daemon-0.22/
 
 http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
-![开源资产管理软件-GLPI（9.13）操作手册](http://www.mamicode.com/info-detail-1885758.html)
+[开源资产管理软件-GLPI（9.13）操作手册](http://www.mamicode.com/info-detail-1885758.html)
 
 ------
 
@@ -652,11 +652,11 @@ glpi
 
 5） 选择“详细信息”，看唯一识别码，接着找到：C:\Windows\SYSVOL\sysvol\域名\Policies\唯一识别码\Machine\scripts\Startup,把该策略所需的软件或脚本拷贝到此处(OcsLogon.exe和OcsPackage.exe)
 
-6） 接第4步，依次点开：电脑设定 -- Windows设定 -- 指令码 -- 启动，在指令码选项卡 -- 新增 -- 指令码名称：OcsLogon.exe --指令码参数：/PACKAGER  /GPO  /DEPOLY=2.1.1.1 /SERVER=http://10.76.122.87/ocsinventory
+6） 接第4步，依次点开：电脑设定 -- Windows设定 -- 指令码 -- 启动，在指令码选项卡 -- 新增 -- 指令码名称：OcsLogon.exe --指令码参数：/PACKAGER  /GPO  /DEPOLY=2.1.1.1 /SERVER=http://OCS服务器的IP/ocsinventory
 
 7） 确定后，稍等片刻，刷新。
 
-8） 在AD中把
+8） 在AD中把需要测试的PC移动到TESTOU，需要重启才能生效，故服务器谨慎！！！
 
 -------
 
