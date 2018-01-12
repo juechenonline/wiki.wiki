@@ -642,7 +642,7 @@ glpi
 
 ## AD域策略批量部署OCS Agend 2.客户端 ##
 
-1) 在AD中创建TestOU
+1） 在AD中创建TestOU
 
 2） 在AD Server上的群组原则策略，右键新增TY-OCS-TEST119策略
 
