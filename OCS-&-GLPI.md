@@ -11,6 +11,8 @@ http://search.cpan.org/~akreal/Proc-Daemon-0.22/
 
 http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
+![开源资产管理软件-GLPI（9.13）操作手册](http://www.mamicode.com/info-detail-1885758.html)
+
 ------
 
 ## 删除多余的账户ocs ##
@@ -615,16 +617,6 @@ glpi
 
 glpi
 
-##########################################################################################
-
-#监控客户端Windows7 Agend代理采集数据#
-
-
-
-
-
-
-
 ------
 
 ## 删除或重命名以下文件 ##
@@ -638,7 +630,17 @@ glpi
 
 ------
 
+## 手动安装OCS Agend客户端 ##
 
+
+------
+
+## 部署工具批量安装OCS Agend客户端（域或工作组环境） ##
+
+
+------
+
+## AD域策略批量部署OCS Agend客户端 ##
 
 
 
