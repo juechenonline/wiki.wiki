@@ -73,7 +73,7 @@ ntpdate:ntpdate -u(使用-u参数会返回误差，也可以使用-s)
 
 [root@Ansible168 ~]# vi /etc/crontab
 
-    */10 * * * root /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w 
+    */10 * * * * root /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w 
 
 或者
 
