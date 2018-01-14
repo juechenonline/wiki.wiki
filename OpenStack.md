@@ -61,6 +61,17 @@ http://tarballs.openstack.org/python-openstackclient/
 
 ------
 
+## RHEL7.2配置网络YUM源 ##
+
+### 1.检查是否安装yum包 ###
+
+[root@openstack ~]# rpm -qa |grep yum
+    yum-metadata-parser-1.1.4-10.el7.x86_64
+    yum-rhn-plugin-2.0.1-5.el7.noarch
+    yum-3.4.3-132.el7.noarch
+
+
+------
 
 
 
