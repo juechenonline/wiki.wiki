@@ -37,6 +37,10 @@ http://tarballs.openstack.org/python-openstackclient/
 
 ------
 
+[root@openstack ~]# rpm -ivh /home/wget-1.14-15.el7.x86_64.rpm 
+
+------
+
 [root@Ansible168 ~]# vi /etc/selinux/config 
 
     SELINUX=permissive
@@ -218,7 +222,10 @@ wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/python-urlgrabber-3.1
 	   
        4:yum-rhn-plugin-2.0.1-9.el7       ################################# [100%]
 	   
-[root@openstack yum]# 
+[root@openstack yum]#
+
+------ 
+wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
 
 
