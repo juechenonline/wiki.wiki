@@ -1,5 +1,10 @@
 ------
 ## 时间同步配置 ##
+
+### 参考资料 ###
+
+[Linux定时任务Crontab命令详解](https://www.cnblogs.com/intval/p/5763929.html)
+
 ### 1）网络时间服务器 ###
 
 NTP服务器(上海) ：ping ntp.api.bz
@@ -64,9 +69,11 @@ ntpdate:ntpdate -u(使用-u参数会返回误差，也可以使用-s)
 
 2.配置定时任务
 
+正斜线（/）：可以用正斜线指定时间的间隔频率，例如“0-23/2”表示每两小时执行一次。同时正斜线可以和星号一起使用，例如*/10，如果用在minute字段，表示每十分钟执行一次。
+
 [root@Ansible168 ~]# vi /etc/crontab
 
-00 10 * * * root /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w 
+*/10 * * * root /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w 
 或者
 
 crontab -e
