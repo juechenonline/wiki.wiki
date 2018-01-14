@@ -1,4 +1,10 @@
 ------
+
+## 系统版本 ##
+
+RHEL7.2  minimal version
+
+------
 ## 参考资料 ##
 
 https://repos.fedorapeople.org/repos/openstack/
@@ -61,6 +67,63 @@ http://tarballs.openstack.org/python-openstackclient/
 
 ------
 
+##  升级RPM ##
+[root@openstack rpm]# rpm -aq|grep rpm
+    rpm-4.11.3-17.el7.x86_64
+
+    rpm-build-libs-4.11.3-17.el7.x86_64
+
+    perl-srpm-macros-1-8.el7.noarch
+
+    rpm-build-4.11.3-17.el7.x86_64
+
+    rpm-libs-4.11.3-17.el7.x86_64
+
+    rpm-python-4.11.3-17.el7.x86_64
+
+    redhat-rpm-config-9.1.0-68.el7.noarch
+
+    rpm-sign-4.11.3-17.el7.x86_64
+
+[root@openstack rpm]# ls
+
+    rpm-4.11.3-25.el7.x86_64.rpm
+
+    rpm-build-4.11.3-25.el7.x86_64.rpm
+
+    rpm-build-libs-4.11.3-25.el7.x86_64.rpm
+
+    rpm-libs-4.11.3-25.el7.x86_64.rpm
+
+    rpm-python-4.11.3-25.el7.x86_64.rpm
+
+    rpm-sign-4.11.3-25.el7.x86_64.rpm
+
+[root@openstack rpm]# rpm -U rpm-python-4.11.3-25.el7.x86_64.rpm rpm-build-4.11.3-25.el7.x86_64.rpm rpm-4.11.3-25.el7.x86_64.rpm rpm-libs-4.11.3-25.el7.x86_64.rpm rpm-build-libs-4.11.3-25.el7.x86_64.rpm  rpm-sign-4.11.3-25.el7.x86_64.rpm 
+
+[root@openstack rpm]# rpm -aq|grep rpm
+
+    rpm-build-libs-4.11.3-25.el7.x86_64
+
+    perl-srpm-macros-1-8.el7.noarch
+
+    rpm-4.11.3-25.el7.x86_64
+
+    rpm-python-4.11.3-25.el7.x86_64
+
+    rpm-sign-4.11.3-25.el7.x86_64
+
+    redhat-rpm-config-9.1.0-68.el7.noarch
+
+    rpm-libs-4.11.3-25.el7.x86_64
+
+    rpm-build-4.11.3-25.el7.x86_64
+
+[root@openstack rpm]# 
+
+
+------
+
 ## RHEL7.2配置网络YUM源 ##
 
 ### 1.检查是否安装yum包 ###
@@ -77,30 +140,86 @@ http://tarballs.openstack.org/python-openstackclient/
 
 [root@openstack ~]# rpm -qa | grep yum | xargs rpm -e --nodeps
 
-[root@openstack ~]# rpm -aq|grep python-iniparse|xargs rpm -e --nodeps 
+[root@openstack ~]# rpm -aq|grep python-iniparse|xargs rpm -e --nodeps
+
+[root@openstack ~]# rpm -aq|grep python-urlgrabber|xargs rpm -e --nodeps
+ 
 
 ### 3.下载163或aliyun等镜像源中的Centos7.2的yum安装包 ###
 
-wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-3.4.3-132.el7.centos.0.1.noarch.rpm
+wget http://mirrors.163.com/centos/7/os/x86_64/Packages/yum-3.4.3-132.el7.centos.0.1.noarch.rpm
 
-wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/python-iniparse-0.4-9.el7.noarch.rpm   
+wget http://mirrors.163.com/centos/7/os/x86_64/Packages/python-iniparse-0.4-9.el7.noarch.rpm   
 
-wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm 
+wget http://mirrors.163.com/centos/7/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm 
 
-wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-34.el7.noarch.rpm 
+wget http://mirrors.163.com/centos/7/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-34.el7.noarch.rpm 
 
 
-wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm
+wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm
 
-wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-3.4.3-150.el7.centos.noarch.rpm
+wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-3.4.3-150.el7.centos.noarch.rpm
 
-wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-40.el7.noarch.rpm
+wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-40.el7.noarch.rpm
 
-wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-utils-1.1.31-40.el7.noarch.rpm
+wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-utils-1.1.31-40.el7.noarch.rpm
 
-wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/python-urlgrabber-3.10-8.el7.noarch.rpm     ( rpm -qa|grep python-urlgrabber|xargs rpm -e --nodeps )
+wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/python-urlgrabber-3.10-8.el7.noarch.rpm
 
 ------
+
+[root@openstack ~]# ls /home/yum/
+
+    python-iniparse-0.4-9.el7.noarch.rpm
+
+    python-urlgrabber-3.10-8.el7.noarch.rpm
+
+    yum-3.4.3-154.el7.centos.noarch.rpm
+
+    yum-metadata-parser-1.1.4-10.el7.x86_64.rpm
+
+    yum-plugin-fastestmirror-1.1.31-42.el7.noarch.rpm
+
+    yum-rhn-plugin-2.0.1-9.el7.noarch.rpm
+
+[root@openstack ~]# rpm -ivh /home/yum/python-urlgrabber-3.10-8.el7.noarch.rpm 
+
+    warning: /home/yum/python-urlgrabber-3.10-8.el7.noarch.rpm: Header V3 RSA/SHA256 Signature, key ID f4a80eb5: NOKEY
+	
+    Preparing...                          ################################# [100%]
+	
+    Updating / installing...
+	
+       1:python-urlgrabber-3.10-8.el7     ################################# [100%]
+	   
+[root@openstack ~]# rpm -ivh /home/yum/python-iniparse-0.4-9.el7.noarch.rpm 
+
+    warning: /home/yum/python-iniparse-0.4-9.el7.noarch.rpm: Header V3 RSA/SHA256 Signature, key ID f4a80eb5: NOKEY
+	
+    Preparing...                          ################################# [100%]
+	
+    Updating / installing...
+	
+       1:python-iniparse-0.4-9.el7        ################################# [100%]
+	   
+[root@openstack yum]# rpm -ivh yum-metadata-parser-1.1.4-10.el7.x86_64.rpm yum-3.4.3-154.el7.centos.noarch.rpm yum-plugin-fastestmirror-1.1.31-42.el7.noarch.rpm yum-rhn-plugin-2.0.1-9.el7.noarch.rpm 
+    
+	warning: yum-metadata-parser-1.1.4-10.el7.x86_64.rpm: Header V3 RSA/SHA256 Signature, key ID f4a80eb5: NOKEY
+	
+    Preparing...                          ################################# [100%]
+	
+    Updating / installing...
+	
+       1:yum-metadata-parser-1.1.4-10.el7 ################################# [ 25%]
+	   
+       2:yum-plugin-fastestmirror-1.1.31-4################################# [ 50%]
+	   
+       3:yum-3.4.3-154.el7.centos         ################################# [ 75%]
+	   
+       4:yum-rhn-plugin-2.0.1-9.el7       ################################# [100%]
+	   
+[root@openstack yum]# 
+
 
 
 
