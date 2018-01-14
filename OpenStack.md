@@ -68,7 +68,7 @@ http://tarballs.openstack.org/python-openstackclient/
 ------
 
 ##  升级RPM ##
-[root@openstack rpm]# rpm -aq|grep rpm
+[root@openstack rpm]# rpm -aq | grep rpm
     rpm-4.11.3-17.el7.x86_64
 
     rpm-build-libs-4.11.3-17.el7.x86_64
@@ -101,7 +101,7 @@ http://tarballs.openstack.org/python-openstackclient/
 
 [root@openstack rpm]# rpm -U rpm-python-4.11.3-25.el7.x86_64.rpm rpm-build-4.11.3-25.el7.x86_64.rpm rpm-4.11.3-25.el7.x86_64.rpm rpm-libs-4.11.3-25.el7.x86_64.rpm rpm-build-libs-4.11.3-25.el7.x86_64.rpm  rpm-sign-4.11.3-25.el7.x86_64.rpm 
 
-[root@openstack rpm]# rpm -aq|grep rpm
+[root@openstack rpm]# rpm -aq | grep rpm
 
     rpm-build-libs-4.11.3-25.el7.x86_64
 
@@ -128,7 +128,7 @@ http://tarballs.openstack.org/python-openstackclient/
 
 ### 1.检查是否安装yum包 ###
 
-[root@openstack ~]# rpm -qa |grep yum
+[root@openstack ~]# rpm -qa | grep yum
     
     yum-metadata-parser-1.1.4-10.el7.x86_64
     
@@ -140,9 +140,9 @@ http://tarballs.openstack.org/python-openstackclient/
 
 [root@openstack ~]# rpm -qa | grep yum | xargs rpm -e --nodeps
 
-[root@openstack ~]# rpm -aq|grep python-iniparse|xargs rpm -e --nodeps
+[root@openstack ~]# rpm -aq | grep python-iniparse | xargs rpm -e --nodeps
 
-[root@openstack ~]# rpm -aq|grep python-urlgrabber|xargs rpm -e --nodeps
+[root@openstack ~]# rpm -aq | grep python-urlgrabber | xargs rpm -e --nodeps
  
 
 ### 3.下载163或aliyun等镜像源中的Centos7.2的yum安装包 ###
