@@ -87,13 +87,14 @@ ntpdate:ntpdate -u(使用-u参数会返回误差，也可以使用-s)
 
     30 5 * * * /usr/sbin/ntpdate -u cn.pool.ntp.org && /sbin/clock --systohc
 
-### 查看crontab定时任务是否执行 ###
+### 7）查看crontab定时任务是否执行 ###
 
 [root@Ansible168 ~]# tail -f /var/log/cron
 
 [root@Ansible168 ~]# tail -f /var/spool/mail/root
 
 或者将crontab任务执行结果累加输出到日志文件中。
+
 ------
 
 ## 配置163的镜像源 ##
