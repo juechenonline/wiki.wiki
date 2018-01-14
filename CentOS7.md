@@ -1,6 +1,77 @@
 ------
 ## 时间同步配置 ##
+### 1）网络时间服务器 ###
 
+NTP服务器(上海) ：ping ntp.api.bz
+
+中国ntp服务器：ping cn.pool.ntp.org
+
+### 2）时间同步工具 ###
+
+rdate:rdate -s
+
+ntpdate:ntpdate -u(使用-u参数会返回误差，也可以使用-s)
+
+### 3）安装ntp工具 ###
+
+[root@Ansible168 ~]# yum -y install ntp
+
+### 4）查看硬件和系统时间 ###
+
+[root@Ansible168 ~]# hwclock -r
+
+[root@Ansible168 ~]# date -R
+
+### 5）同步时间配置 ###
+
+1.修改时区配置文件
+
+[root@Ansible168 ~]# vi /etc/sysconfig/clock
+
+    ZONE="Asia/Shanghai"
+
+    UTC=false
+
+    ARC=false
+
+2.删除默认配置
+
+    rm -rf /etc/localtime
+
+3.重新指定配置
+
+    ln -s /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+
+4.同步系统时间
+
+    /usr/sbin/ntpdate -u cn.pool.ntp.org
+
+5.同步硬件时间
+
+    hwclock --systohc
+
+6.强制系统时间写入CMOS
+
+    hwclock -w
+
+### 6）自动同步时间 ###
+
+1.配置开机启动校验
+
+[root@Ansible168 ~]# vi /etc/rc.d/rc.local
+
+/usr/sbin/ntpdate -u cn.pool.ntp.org> /dev/null 2>&1; /sbin/hwclock -w
+
+2.配置定时任务
+
+[root@Ansible168 ~]# vi /etc/crontab
+
+00 10 * * * root /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w 
+或者
+
+crontab -e
+
+00 10 * * * /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w
 
 ------
 
