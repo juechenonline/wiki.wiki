@@ -11,6 +11,10 @@ NTP服务器(上海) ：ping ntp.api.bz
 
 中国ntp服务器：ping cn.pool.ntp.org
 
+time.nist.gov
+
+asia.pool.ntp.org
+
 ### 2）时间同步工具 ###
 
 rdate:rdate -s
