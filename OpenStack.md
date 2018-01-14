@@ -66,10 +66,39 @@ http://tarballs.openstack.org/python-openstackclient/
 ### 1.检查是否安装yum包 ###
 
 [root@openstack ~]# rpm -qa |grep yum
+    
     yum-metadata-parser-1.1.4-10.el7.x86_64
+    
     yum-rhn-plugin-2.0.1-5.el7.noarch
+    
     yum-3.4.3-132.el7.noarch
 
+### 2.删除RHEL7.2自带的yum包【--nodeps 不检查依赖】 ###
+
+[root@openstack ~]# rpm -qa | grep yum | xargs rpm -e --nodeps
+
+[root@openstack ~]# rpm -aq|grep python-iniparse|xargs rpm -e --nodeps 
+
+### 3.下载163或aliyun等镜像源中的Centos7.2的yum安装包 ###
+
+wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-3.4.3-132.el7.centos.0.1.noarch.rpm
+
+wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/python-iniparse-0.4-9.el7.noarch.rpm   
+
+wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm 
+
+wget http://mirrors.163.com/centos/7.2.1511/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-34.el7.noarch.rpm 
+
+
+wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-metadata-parser-1.1.4-10.el7.x86_64.rpm
+
+wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-3.4.3-150.el7.centos.noarch.rpm
+
+wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-plugin-fastestmirror-1.1.31-40.el7.noarch.rpm
+
+wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/yum-utils-1.1.31-40.el7.noarch.rpm
+
+wget https://mirrors.aliyun.com/centos/7/os/x86_64/Packages/python-urlgrabber-3.10-8.el7.noarch.rpm     ( rpm -qa|grep python-urlgrabber|xargs rpm -e --nodeps )
 
 ------
 
