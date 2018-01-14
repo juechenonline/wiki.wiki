@@ -81,6 +81,12 @@ ntpdate:ntpdate -u(使用-u参数会返回误差，也可以使用-s)
 
     00 10 * * * /usr/sbin/ntpdate -u cn.pool.ntp.org > /dev/null 2>&1; /sbin/hwclock -w
 
+或者
+
+[root@Ansible168 ~]# crontab -e
+
+    30 5 * * * /usr/sbin/ntpdate -u cn.pool.ntp.org && /sbin/clock --systohc
+
 ------
 
 ## 配置163的镜像源 ##
