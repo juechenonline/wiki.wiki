@@ -227,7 +227,39 @@ wget http://mirrors.aliyun.com/centos/7/os/x86_64/Packages/python-urlgrabber-3.1
 ------ 
 wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
+[root@openstack ~]# yum clean all
 
+    Loaded plugins: fastestmirror, product-id, search-disabled-repos, subscription-manager
+
+    This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+
+    Cleaning repos: base epel extras updates
+
+    Cleaning up everything
+
+    Maybe you want: rm -rf /var/cache/yum, to also free up space taken by orphaned data from disabled or removed repos
+
+    Cleaning up list of fastest mirrors
+
+[root@openstack ~]# rm -rf /var/cache/yum/
+
+[root@openstack ~]# yum clean all
+
+    Loaded plugins: fastestmirror, product-id, search-disabled-repos, subscription-manager
+
+    This system is not registered to Red Hat Subscription Management. You can use subscription-manager to register.
+
+    Cleaning repos: base epel extras updates
+
+    Cleaning up everything
+
+    Maybe you want: rm -rf /var/cache/yum, to also free up space taken by orphaned data from disabled or removed repos
+
+[root@openstack ~]# yum makecache
+
+[root@openstack ~]# yum update -y
+
+------
 
 
 
