@@ -33,21 +33,10 @@ http://tarballs.openstack.org/python-openstackclient/
 
 [root@Ansible168 ~]# vi /etc/selinux/config 
 
-# This file controls the state of SELinux on the system.
-# SELINUX= can take one of these three values:
-#     enforcing - SELinux security policy is enforced.
-#     permissive - SELinux prints warnings instead of enforcing.
-#     disabled - No SELinux policy is loaded.
-SELINUX=permissive
-# SELINUXTYPE= can take one of three two values:
-#     targeted - Targeted processes are protected,
-#     minimum - Modification of targeted policy. Only selected processes are protected. 
-#     mls - Multi Level Security protection.
-SELINUXTYPE=targeted 
+    SELINUX=permissive
 
 [root@Ansible168 ~]# grep permissive /etc/sysconfig/selinux
-    #     permissive - SELinux prints warnings instead of enforcing.
-
+ 
     SELINUX=permissive
 
 [root@Ansible168 ~]# setenforce 0
