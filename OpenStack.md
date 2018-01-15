@@ -263,6 +263,30 @@ wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
 ## 时间同步配置 ##
 
+    95  yum -y install ntp
+
+    96  vi /etc/sysconfig/clock
+
+    97  rm -rf /etc/localtime
+
+    98  ln -s /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+
+    99  /usr/sbin/ntpdate -u ntp.api.bz
+
+   100  hwclock --systohc
+
+   101  hwclock -w
+
+[root@openstack ~]# vi /etc/rc.d/rc.local
+
+    /usr/sbin/ntpdate -u ntp.api.bz> /dev/null 2>&1; /sbin/hwclock -w
+
+[root@openstack ~]# vi /etc/crontab
+
+    */1 * * * * root /usr/sbin/ntpdate -u ntp.api.bz > /dev/null 2>&1; /sbin/hwclock -w
+
+   104  tail -f /var/log/cron
+
 ------
 
 
