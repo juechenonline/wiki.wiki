@@ -273,9 +273,9 @@ wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
     99  /usr/sbin/ntpdate -u ntp.api.bz
 
-   100  hwclock --systohc
+    100  hwclock --systohc
 
-   101  hwclock -w
+    101  hwclock -w
 
 [root@openstack ~]# vi /etc/rc.d/rc.local
 
@@ -285,12 +285,42 @@ wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
     */1 * * * * root /usr/sbin/ntpdate -u ntp.api.bz > /dev/null 2>&1; /sbin/hwclock -w
 
-   104  tail -f /var/log/cron
+[root@openstack ~]# tail -f /var/log/cron
 
 ------
 
+## 更新系统软件 ##
+
+[root@openstack ~]# yum update -y
+
+------
+
+## 安装OpenStack ##
+
+[root@openstack ~]# rpm -ivh /home/rdo-release-ocata-3.noarch.rpm  
 
 
+先查看下是否存在对应的版本，如不存在，删除换另一个版本
+
+    [root@openstack ~]# rpm -qa | grep rdo
+
+        rdo-release-mitaka-7.noarch
+
+    [root@openstack ~]# rpm -e rdo-release
+
+    [root@openstack ~]# rpm -qa | grep rdo
+
+[root@openstack ~]# yum list | grep openstack-packstack
+
+    openstack-packstack.noarch              1:10.0.1-1.el7           openstack-ocata
+
+    openstack-packstack-doc.noarch          1:10.0.1-1.el7           openstack-ocata
+
+    openstack-packstack-puppet.noarch       1:10.0.1-1.el7           openstack-ocata
+
+[root@openstack ~]# 
+
+------
 
 
 
