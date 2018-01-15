@@ -208,7 +208,7 @@ yum --disablerepo="*" --enablerepo=c7-media
 
    84  cat /etc/selinux/config 
 
-   85  echo echo '10.76.122.87 '' hostname' >> /etc/hosts
+   85 echo '10.76.122.87 '' hostname' >> /etc/hosts
 
    86  cat /etc/hosts
 
