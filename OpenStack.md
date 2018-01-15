@@ -297,6 +297,8 @@ wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
 ## 安装OpenStack ##
 
+[rdo连接]https://repos.fedorapeople.org/repos/openstack/
+
 [root@openstack ~]# rpm -ivh /home/rdo-release-ocata-3.noarch.rpm  
 
 
@@ -318,7 +320,23 @@ wget http://mirrors.163.com/.help/CentOS7-Base-163.repo
 
     openstack-packstack-puppet.noarch       1:10.0.1-1.el7           openstack-ocata
 
-[root@openstack ~]# 
+[root@openstack ~]# yum install -y openstack-packstack
+
+[root@openstack ~]# packstack --gen-answer-file=/root/answer.txt
+
+[root@openstack ~]# vi /root/answer.txt 
+
+    CONFIG_NTP_SERVERS=<NTP_Server_IP>
+
+    CONFIG_PROVISION_DEMO=n
+
+    CONFIG_KEYSTONE_ADMIN_PW=<password>
+
+    CONFIG_HORIZON_SSL=y
+
+    CONFIG_NAGIOS_INSTALL=n
+
+[root@openstack ~]# packstack --answer-file /root/answer.txt
 
 ------
 
