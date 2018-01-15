@@ -2,7 +2,7 @@
 
 ## 系统版本 ##
 
-RHEL7.2  minimal version
+RHEL7.2  minimal version 全勾
 
 ------
 ## 参考资料 ##
