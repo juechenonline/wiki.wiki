@@ -13,6 +13,10 @@ http://dl.fedoraproject.org/pub/epel/7/x86_64/
 
 [开源资产管理软件-GLPI（9.13）操作手册](http://www.mamicode.com/info-detail-1885758.html)
 
+
+
+https://github.com/PluginsOCSInventory-NG/vmware-vcenter
+
 ------
 
 ## 删除多余的账户ocs ##
