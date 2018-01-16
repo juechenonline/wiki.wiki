@@ -641,6 +641,43 @@ glpi
 
 ## 部署工具批量安装OCS Agend客户端（域或工作组环境） ##
 
+Agent客户端程序: OCSNG-Windows-Agent-2.1.1.1-Client.zip(包含5个VBS文件: security.vbs/listprinters.vbs/services.vbs/uptime.vbs/winupdate.vbs)  
+  
+批量部署工具: OCSNG-Agent-Deploy-Tool-2.3.zip 和 PSTools里的psexec.exe。
+
+    用法: 可以装在Windows上，不一定要装在服务器上。部署时，应设置域管理员账号及密码（域），或者设置administrator（工作组）。
+
+### 设置OCSNG部署工具 ###
+
+安装好部署工具后，运行。接着设置Options,在Windows sysinternals Psexec Tools 中找到psexec.exe路径；在putty那栏，也可放个putty工具，可选；第三个，可选。
+
+接着设置Windows Agent，设置要部署的主机的IP或主机名，Next。
+
+在Agent's Setup file里输入程序的路径: D:\OCS-NG-Windows-Agent-Setup.exe
+
+在Plugins to copy 中输入要复制到目标主机上的文件:5个vbs文件。
+
+勾选2个: Enable verbose log 和  Force inventory just after setup，下一步。
+
+如果是域环境的主机，就输入域管理员；如果是工作组，则输入administrator，下一步。
+
+Bandwidth usage 可根据网络环境设置，本次设置8个同时进行。
+
+### 制作待批量安装的IP.CSV文件 ###
+
+    IP address
+
+    192.168.2.179
+
+    192.168.2.186
+
+    192.168.2.39
+
+### ocs_reports.ps1:提前从OCS_SERVER导出的PC信息 ###
+
+    $ocs_info = Get-Content D:\export.csv -Encoding UTF8
+
+    foreach($i in $ocs_info){(($i.Split(";")).get(7) +"            "+($i.Split(";")).get(2)) >> d:\ocs_reports.txt}
 
 ------
 
