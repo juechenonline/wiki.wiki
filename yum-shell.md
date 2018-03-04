@@ -1,9 +1,5 @@
-# yum shell
-
-标签（空格分隔）： CentOS 7
-
 CentOS 7 本地YUM源
----
+------
 
 #!/bin/bash
 
