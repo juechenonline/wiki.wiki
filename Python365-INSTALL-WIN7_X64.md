@@ -37,7 +37,7 @@
  - easy_install - ez_setup-0.9.tar.gz：安装及升级，打包及发布python包。直接以管理员权限运行cmd,然后进入包所在路径，直接easy_install 包名 即可。
  - wheel - wheel-0.31.1.tar.gz：支持.whl包安装。
 
-5.ez安装一个包
+5.ez安装包
 -----
  - easy_install 包名
  - easy_install "包名 == 包的版本号"
