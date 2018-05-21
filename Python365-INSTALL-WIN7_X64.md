@@ -62,3 +62,4 @@
 10.python安装包
 ------
  - 需要先解压包，然后以管理员权限运行CMD界面，并进入存放setup.py的目录中，输入命令：python setup.py install ，开始安装。
+
